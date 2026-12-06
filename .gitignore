@@ -1,0 +1,14 @@
+# Backend (Maven)
+backend/target/
+backend/results/
+
+# Frontend (Angular) – see also frontend/.gitignore
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
