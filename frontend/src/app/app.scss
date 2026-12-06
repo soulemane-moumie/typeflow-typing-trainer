@@ -1,0 +1,58 @@
+:host {
+  display: block;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+header {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-bright);
+}
+
+.logo {
+  color: var(--accent);
+  margin-right: 0.2rem;
+}
+
+.accent {
+  color: var(--accent-glow);
+}
+
+.tagline {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.keys {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.error {
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--error);
+  color: var(--error);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+app-history {
+  margin-top: 1.5rem;
+}

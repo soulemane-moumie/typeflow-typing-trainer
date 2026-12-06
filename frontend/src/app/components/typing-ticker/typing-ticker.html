@@ -1,0 +1,21 @@
+<div class="viewport" #viewport>
+  <div class="marker" aria-hidden="true"></div>
+  <div class="strip" #strip>
+    @for (ch of engine.text(); track $index) {
+      <span
+        class="ch"
+        [class.correct]="engine.states()[$index] === 'correct'"
+        [class.wrong]="engine.states()[$index] === 'wrong'"
+        [class.space]="ch === ' '"
+        [class.current]="$index === engine.cursor()"
+        >{{ ch }}</span
+      >
+    }
+  </div>
+  <span class="measure" #measure aria-hidden="true">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</span>
+  <div class="fade left" aria-hidden="true"></div>
+  <div class="fade right" aria-hidden="true"></div>
+</div>
+@if (!engine.started()) {
+  <p class="hint">Start typing… the text will scroll at 60 WPM, then follow your pace.</p>
+}

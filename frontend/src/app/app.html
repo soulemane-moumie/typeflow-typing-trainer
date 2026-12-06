@@ -1,0 +1,26 @@
+<header>
+  <h1><span class="logo">▍</span>Type<span class="accent">Flow</span></h1>
+  <p class="tagline">Keep up with the text. It keeps up with you.</p>
+</header>
+
+<main>
+  @if (loadError()) {
+    <p class="error">
+      Could not load a passage. Start the backend (<code>mvn spring-boot:run</code> in <code>backend/</code>)
+      and <button (click)="nextPassage()">try again</button>.
+    </p>
+  } @else if (result(); as r) {
+    <app-results-panel
+      [result]="r"
+      [saveState]="saveState()"
+      (next)="nextPassage()"
+      (retry)="retry()"
+    />
+  } @else {
+    <app-live-stats />
+    <app-typing-ticker />
+    <p class="keys"><kbd>Esc</kbd> restart · <kbd>Backspace</kbd> fix a mistake</p>
+  }
+
+  <app-history [results]="history()" />
+</main>
