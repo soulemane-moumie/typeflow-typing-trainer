@@ -10,24 +10,26 @@ import {
 import { START_WPM, TypingEngine } from '../../services/typing-engine.service';
 import { CHARS_PER_WORD, clamp } from '../../services/typing-stats';
 
-/** Where the reading marker sits, as a fraction of the viewport width. */
-const MARKER_RATIO = 0.35;
+/** Where the reading marker sits, as a fraction of the viewport width (centre). */
+const MARKER_RATIO = 0.5;
 const MIN_WPM = 15;
 const MAX_WPM = 200;
 /** Time constant (s) for easing the scroll speed toward the user's rolling WPM. */
 const EASE_SECONDS = 1.0;
-/** Catch-up gain when the user types ahead of the marker (text speeds up). */
-const AHEAD_GAIN = 1.5;
 /**
- * Gain when the user falls behind (text slows down). Chosen so the text stops just before
- * the caret reaches the left edge: (MARKER_RATIO - 0.05) * BEHIND_GAIN ≈ 1.
+ * The text aims for this fraction of the user's rolling WPM, so at a steady pace the caret
+ * settles a couple of characters ahead of the marker instead of constantly chasing it.
  */
-const BEHIND_GAIN = 1 / (MARKER_RATIO - 0.05);
+const PACE_RATIO = 0.9;
+/** When the caret is this many characters behind the marker, the text stops completely. */
+const BEHIND_STOP_CHARS = 10;
+/** When the caret is this many characters ahead of the marker, the text moves at double speed. */
+const AHEAD_DOUBLE_CHARS = 20;
 const MAX_FACTOR = 3;
 
 /**
- * One line of text that scrolls right-to-left past a fixed marker. Its speed starts at 60 WPM,
- * follows the user's rolling WPM, and is corrected by how far the caret is from the marker.
+ * One line of text that scrolls right-to-left past a fixed centre marker. Its speed starts at
+ * 60 WPM, follows the user's rolling WPM, and is corrected by how far the caret is from the marker.
  */
 @Component({
   selector: 'app-typing-ticker',
@@ -96,13 +98,17 @@ export class TypingTicker {
 
     const rolling = this.engine.rollingWpm(t);
     if (rolling !== null) {
-      const goal = clamp(rolling, MIN_WPM, MAX_WPM);
+      const goal = clamp(rolling * PACE_RATIO, MIN_WPM, MAX_WPM);
       this.targetWpm += (goal - this.targetWpm) * (1 - Math.exp(-dt / EASE_SECONDS));
     }
 
-    const gapPx = (this.engine.cursor() - this.scrollPos) * this.charWidth;
-    const gain = gapPx >= 0 ? AHEAD_GAIN : BEHIND_GAIN;
-    const factor = clamp(1 + (gain * gapPx) / this.viewportWidth, 0, MAX_FACTOR);
+    // Catch-up in characters, so it feels the same on any screen width:
+    // behind → slow down, reaching a stop at BEHIND_STOP_CHARS; ahead → gently speed up.
+    const gapChars = this.engine.cursor() - this.scrollPos;
+    const factor =
+      gapChars >= 0
+        ? Math.min(MAX_FACTOR, 1 + gapChars / AHEAD_DOUBLE_CHARS)
+        : Math.max(0, 1 + gapChars / BEHIND_STOP_CHARS);
 
     const effectiveWpm = this.targetWpm * factor;
     const charsPerSecond = (effectiveWpm * CHARS_PER_WORD) / 60;
@@ -112,11 +118,11 @@ export class TypingTicker {
     this.applyTransform();
   }
 
-  /** Moves the strip directly (no change detection) so position `scrollPos` sits under the marker. */
+  /** Moves the strip directly (no change detection) so character `scrollPos` is centred on the marker. */
   private applyTransform(): void {
     const strip = this.strip?.()?.nativeElement;
     if (!strip) return;
-    const x = this.viewportWidth * MARKER_RATIO - this.scrollPos * this.charWidth;
+    const x = this.viewportWidth * MARKER_RATIO - (this.scrollPos + 0.5) * this.charWidth;
     strip.style.transform = `translate3d(${x}px, 0, 0)`;
   }
 }
