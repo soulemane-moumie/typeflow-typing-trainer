@@ -41,4 +41,8 @@ public class TextService {
     public int count() {
         return passages.size();
     }
+
+    public List<Passage> all() {
+        return passages;
+    }
 }
