@@ -22,6 +22,19 @@ A human made the decisions: the requirements, approving the plan, and asking for
 | Tests | JUnit 5 + AssertJ (backend), Vitest (frontend) |
 | Storage | Plain text file, one line per session |
 
+## User flow
+
+### High-level flow
+
+![High-level flow](docs/high-level-flow.drawio.svg)
+
+### All user interactions
+
+![All user interactions](docs/user-interactions.drawio.svg)
+
+- The SVGs have the diagram embedded, so they open as editable diagrams in draw.io. The source file is [`typeflow-user-flow.drawio`](typeflow-user-flow.drawio).
+- [`user-flow.md`](user-flow.md) has the same flows as Mermaid diagrams, plus a table of every input on every screen.
+
 ## How it works
 
 ### Architecture
