@@ -8,6 +8,10 @@ TypeFlow is a typing trainer. The practice text scrolls continuously at roughly 
 
 It has two independent projects, a Spring Boot backend and an Angular frontend. There is no root build.
 
+## Large Plans
+Whenever you are implementing a large plan, stop and ask the coder if the current state meets the requirements, and implement simple tests along the way. You should run each part of the planned component so it works
+
+
 ## Commands
 
 Backend (`backend/`, Java 25, Spring Boot 3.5, Maven; runs on :8080):
